@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-container">
+    <header class="game-header">
+      <h1>TETRIS</h1>
+      <button id="mute-btn" class="icon-btn" type="button" title="Sesi Aç/Kapat" aria-label="Sesi Aç/Kapat">🔊</button>
+    </header>
+
+    <div class="game-layout">
+      <section class="board-wrapper">
+        <canvas id="board" width="300" height="600" aria-label="Tetris Oyun Tahtası"></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <h2 id="overlay-title">TETRIS</h2>
+            <p id="overlay-subtitle">Oynamak için Başla'ya tıklayın veya Enter'a basın.</p>
+            <p id="overlay-score" class="overlay-score hidden"></p>
+            <button id="start-btn" class="primary-btn" type="button">Başla</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <span class="panel-label">Sonraki</span>
+          <canvas id="next-piece" width="120" height="120" aria-label="Sonraki Parça"></canvas>
+        </div>
+
+        <div class="panel stats">
+          <div class="stat-row">
+            <span class="panel-label">Skor</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat-row">
+            <span class="panel-label">En Yüksek</span>
+            <strong id="high-score">0</strong>
+          </div>
+          <div class="stat-row">
+            <span class="panel-label">Seviye</span>
+            <strong id="level">1</strong>
+          </div>
+          <div class="stat-row">
+            <span class="panel-label">Satır</span>
+            <strong id="lines">0</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="pause-btn" class="secondary-btn" type="button" disabled>Duraklat</button>
+          <button id="restart-btn" class="secondary-btn" type="button">Yeniden Başlat</button>
+        </div>
+
+        <div class="panel controls-info">
+          <span class="panel-label">Kontroller</span>
+          <ul>
+            <li><kbd>←</kbd> <kbd>→</kbd> Hareket</li>
+            <li><kbd>↑</kbd> Döndür</li>
+            <li><kbd>↓</kbd> Hızlı İndir</li>
+            <li><kbd>Boşluk</kbd> Anında Bırak</li>
+            <li><kbd>P</kbd> Duraklat</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="touch-controls" aria-label="Dokunmatik Kontroller">
+      <button type="button" data-action="left" aria-label="Sola">◀</button>
+      <button type="button" data-action="down" aria-label="Aşağı">▼</button>
+      <button type="button" data-action="rotate" aria-label="Döndür">↻</button>
+      <button type="button" data-action="right" aria-label="Sağa">▶</button>
+      <button type="button" data-action="drop" class="drop-btn" aria-label="Anında Bırak">Bırak</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
